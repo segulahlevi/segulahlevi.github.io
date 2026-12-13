@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הזמנת הספר ״הרי את מגוייסת לי״ – סגולה לוי</title>
+<meta name="description" content="הזמנת הספר ״הרי את מגוייסת לי״ באשראי או בביט: משלוח בדואר, משלוח לנקודת איסוף או איסוף עצמי.">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF4EE;
+    --surface: #F2E8DC;
+    --text: #2C2218;
+    --muted: #5a4a38;
+    --accent: #4A5C35;
+    --accent-text: #ffffff;
+    --line: #E8D8C8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f1a14;
+      --surface: #2C2218;
+      --text: #F2E8DC;
+      --muted: #d6c6b2;
+      --accent: #a6bd84;
+      --accent-text: #1d2613;
+      --line: #5a4a38;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+  }
+  .skip { position: absolute; inset-inline-start: 1rem; top: -4rem; background: var(--accent); color: var(--accent-text); padding: .6rem 1rem; z-index: 10; }
+  .skip:focus { top: 1rem; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, iframe:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding-top: 1.5rem; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.2; margin: 1.5rem 0 .5rem; }
+  h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+  .price { font-size: 1.25rem; color: var(--muted); margin: 0; }
+  .badge { display: inline-block; background: var(--accent); color: var(--accent-text); padding: .1rem .75rem; border-radius: 4px; font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+  .sale { color: var(--text); font-size: 1.6rem; }
+  .small { font-size: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .options { display: grid; gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .options > li { background: var(--surface); border-inline-start: 6px solid var(--accent); padding: 1rem 1.25rem; border-radius: 4px; }
+  .options h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
+  .options p { margin: .25rem 0; }
+  .cost { font-weight: 700; }
+  .pickups { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+  .pickups li { margin-bottom: .5rem; }
+  .note { border: 2px solid var(--accent); padding: 1rem 1.25rem; border-radius: 4px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-text); padding: .75rem 1.25rem; border-radius: 4px; text-decoration: none; font-weight: 700; }
+  .pay { margin-top: 1rem; }
+  iframe { width: 100%; height: 1000px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  h1, h2, h3 { font-family: "Frank Ruhl Libre", Georgia, serif; }
+</style>
+</head>
+<body>
+<a class="skip" href="#pay">דלגו לטופס התשלום</a>
+
+<header>
+  <a href="/">← חזרה לאתר של סגולה לוי</a>
+</header>
+
+<main id="main">
+  <h1>הזמנת הספר ״הרי את מגוייסת לי״</h1>
+  <p class="price">
+    <span class="badge">מבצע לזמן מוגבל</span><br>
+    מחיר מקורי: <del><span class="sr">₪97</span><span aria-hidden="true">97 ₪</span></del>
+    · מחיר מבצע: <strong class="sale">65 ₪</strong>
+    <span class="small">(לא כולל משלוח)</span>
+  </p>
+
+  <h2>איך מזמינים</h2>
+  <p>בטופס שבהמשך בוחרים את הספר, <strong>אפשרות משלוח אחת בלבד</strong> (או איסוף עצמי), ממלאים פרטים ומשלמים באשראי או בביט. מי שמשרת בקבע, במילואים או בסדיר מסמן זאת בטופס ומקבל מגנט מתנה.</p>
+
+  <h2>אפשרויות משלוח</h2>
+  <ul class="options">
+    <li>
+      <h3>משלוח בדואר עד תיבת הדואר</h3>
+      <p><span class="cost">15 ₪</span> · זמן אספקה: כשבועיים.</p>
+    </li>
+    <li>
+      <h3>משלוח לנקודת איסוף של UPS PickUP</h3>
+      <p><span class="cost">25 ₪</span> · זמן אספקה: כ־5 ימי עסקים.</p>
+      <p>איך זה עובד: בוחרים נקודה קרובה לבית ב<a href="https://www.pickuppoint.co.il/?page_id=14" target="_blank" rel="noopener">מפת נקודות האיסוף<span class="sr"> (נפתח בלשונית חדשה)</span></a>, ואז <a href="https://wa.link/j2v203" target="_blank" rel="noopener">שולחים לי הודעה בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a> עם שם הנקודה, העיר והכתובת. אפשר לעשות זאת לפני התשלום או מיד אחריו.</p>
+    </li>
+    <li>
+      <h3>איסוף עצמי, ללא מגנט</h3>
+      <p><span class="cost">ללא עלות</span> · יש לתאם מראש:</p>
+      <ul class="pickups">
+        <li><strong>צפת:</strong> כיכר חב״ד, כיכר המגנים ברחוב בר יוחאי, אצל שרה מרזל, <a href="tel:0527707297">052-770-7297</a></li>
+        <li><strong>מצפה יריחו:</strong> אצל משפחת מוריסון, רחוב שוהם 33, תיאום: <a href="https://wa.link/j2v203" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><strong>קצרין:</strong> רחוב עינבר 8, תיאום: <a href="https://wa.link/j2v203" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><strong>ירושלים:</strong> קריית משה, דגל ראובן, תיאום: <a href="https://wa.link/j2v203" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>מגנט מתנה</h2>
+  <p class="note">המגנט מיועד למשרתי קבע, מילואים וסדיר. מסמנים זאת בטופס ההזמנה, והמגנט נשלח יחד עם הספר. המגנט לא ניתן באיסוף עצמי.</p>
+
+  <h2 id="pay">טופס הזמנה ותשלום</h2>
+  <iframe
+    src="https://pay.sumit.co.il/1oqpai/19ar9st/"
+    title="טופס הזמנה ותשלום מאובטח לספר הרי את מגוייסת לי"
+    loading="lazy"></iframe>
+  <p class="pay">הטופס לא נטען או לא נוח לך? <a class="btn" href="https://pay.sumit.co.il/1oqpai/19ar9st/" target="_blank" rel="noopener">פתיחת טופס ההזמנה בלשונית חדשה</a></p>
+  <p>אפשר גם להזמין ישירות בוואטסאפ: <a href="https://wa.link/4npgzm" target="_blank" rel="noopener">הזמנה בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a>.</p>
+</main>
+
+<footer>
+  <p>התשלום מתבצע באתר מאובטח של סאמיט. פרטי כרטיס האשראי אינם נשמרים באתר זה.</p>
+  <p><a href="/#accessibility">הצהרת נגישות</a></p>
+</footer>
+</body>
+</html>
