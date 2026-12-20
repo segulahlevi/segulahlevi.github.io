@@ -63,7 +63,22 @@
   footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   h1, h2, h3 { font-family: "Frank Ruhl Libre", Georgia, serif; }
+  .pickup-result { margin-top: .75rem; }
+  .pickup-result label { display: block; font-weight: 700; margin-bottom: .25rem; }
+  .pickup-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .pickup-row input { flex: 1 1 14rem; padding: .6rem .75rem; font: inherit; color: var(--text); background: var(--bg); border: 2px solid var(--accent); border-radius: 4px; }
+  .pickup-row button { padding: .6rem 1.1rem; font: inherit; font-weight: 700; color: var(--accent-text); background: var(--accent); border: 0; border-radius: 4px; cursor: pointer; }
+  .ups-pickups { margin: .5rem 0; cursor: pointer; }
+  #pickup-status { display: block; min-height: 1.5rem; margin-top: .25rem; }
 </style>
+<script type="text/javascript">
+(function () {
+  var pkp = document.createElement('script');
+  pkp.type = 'text/javascript'; pkp.async = true;
+  pkp.src = 'https://pickuppoint.co.il/api/ups-pickups.sdk.all.js';
+  document.getElementsByTagName('head')[0].appendChild(pkp);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#pay">דלגו לטופס התשלום</a>
@@ -93,16 +108,26 @@
     <li>
       <h3>משלוח לנקודת איסוף של UPS PickUP</h3>
       <p><span class="cost">25 ₪</span> · זמן אספקה: כ־5 ימי עסקים.</p>
-      <p>איך זה עובד: בוחרים נקודה קרובה לבית ב<a href="https://www.pickuppoint.co.il/?page_id=14" target="_blank" rel="noopener">מפת נקודות האיסוף<span class="sr"> (נפתח בלשונית חדשה)</span></a>, ואז <a href="https://wa.link/j2v203" target="_blank" rel="noopener">שולחים לי הודעה בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a> עם שם הנקודה, העיר והכתובת. אפשר לעשות זאת לפני התשלום או מיד אחריו.</p>
+      <p>איך זה עובד: לוחצים על הכפתור ובוחרים נקודה קרובה לבית על המפה. פרטי הנקודה יופיעו כאן, ואת השורה שמופיעה מעתיקים לשורת הכתובת בטופס ההזמנה.</p>
+      <div class="ups-pickups ups-pickups-48" role="button" tabindex="0" aria-label="בחירת נקודת איסוף על המפה" onclick="window.PickupsSDK.onClick()"></div>
+      <div class="ups-pickups-info"></div>
+      <div class="pickup-result" id="pickup-result" hidden>
+        <label for="pickup-text">הנקודה שבחרת:</label>
+        <div class="pickup-row">
+          <input id="pickup-text" type="text" readonly>
+          <button type="button" id="pickup-copy">העתקה</button>
+        </div>
+        <span id="pickup-status" role="status"></span>
+      </div>
     </li>
     <li>
       <h3>איסוף עצמי, ללא מגנט</h3>
-      <p><span class="cost">ללא עלות</span> · יש לתאם מראש:</p>
+      <p><span class="cost">ללא עלות</span> · בטופס ההזמנה, בשורת הכתובת, כותבים ״איסוף עצמי״ ואת העיר (צפת, מצפה יריחו, קצרין או ירושלים). לאחר מכן יש לתאם מועד איסוף:</p>
       <ul class="pickups">
         <li><strong>צפת:</strong> כיכר חב״ד, כיכר המגנים ברחוב בר יוחאי, אצל שרה מרזל, <a href="tel:0527707297">052-770-7297</a></li>
-        <li><strong>מצפה יריחו:</strong> אצל משפחת מוריסון, רחוב שוהם 33, תיאום: <a href="https://wa.link/j2v203" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
-        <li><strong>קצרין:</strong> רחוב עינבר 8, תיאום: <a href="https://wa.link/j2v203" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
-        <li><strong>ירושלים:</strong> קריית משה, דגל ראובן, תיאום: <a href="https://wa.link/j2v203" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><strong>מצפה יריחו:</strong> אצל משפחת מוריסון, רחוב שוהם 33, תיאום: <a href="https://wa.me/972533033337?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%96%D7%9E%D7%A0%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%B4%D7%94%D7%A8%D7%99%20%D7%90%D7%AA%20%D7%9E%D7%92%D7%95%D7%99%D7%99%D7%A1%D7%AA%20%D7%9C%D7%99%D7%B4%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%A1%D7%95%D7%A3%20%D7%A2%D7%A6%D7%9E%D7%99%20%D7%91%D7%9E%D7%A6%D7%A4%D7%94%20%D7%99%D7%A8%D7%99%D7%97%D7%95.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><strong>קצרין:</strong> רחוב עינבר 8, תיאום: <a href="https://wa.me/972533033337?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%96%D7%9E%D7%A0%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%B4%D7%94%D7%A8%D7%99%20%D7%90%D7%AA%20%D7%9E%D7%92%D7%95%D7%99%D7%99%D7%A1%D7%AA%20%D7%9C%D7%99%D7%B4%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%A1%D7%95%D7%A3%20%D7%A2%D7%A6%D7%9E%D7%99%20%D7%91%D7%A7%D7%A6%D7%A8%D7%99%D7%9F.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
+        <li><strong>ירושלים:</strong> קריית משה, דגל ראובן, תיאום: <a href="https://wa.me/972533033337?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%96%D7%9E%D7%A0%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A1%D7%A4%D7%A8%20%D7%B4%D7%94%D7%A8%D7%99%20%D7%90%D7%AA%20%D7%9E%D7%92%D7%95%D7%99%D7%99%D7%A1%D7%AA%20%D7%9C%D7%99%D7%B4%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%A1%D7%95%D7%A3%20%D7%A2%D7%A6%D7%9E%D7%99%20%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">053-303-3337 בוואטסאפ<span class="sr"> (נפתח בלשונית חדשה)</span></a></li>
       </ul>
     </li>
   </ul>
@@ -123,5 +148,70 @@
   <p>התשלום מתבצע באתר מאובטח של סאמיט. פרטי כרטיס האשראי אינם נשמרים באתר זה.</p>
   <p><a href="/#accessibility">הצהרת נגישות</a></p>
 </footer>
+<script>
+// קליטת הנקודה שנבחרה במפת PickUP והצגתה להעתקה
+document.body.addEventListener('pickups-after-choosen', function (e) {
+  var d = e.originalEvent ? e.originalEvent.detail : e.detail;
+  if (typeof d === 'string') { d = JSON.parse(d); }
+  var text = d.title + ', ' + d.street + ', ' + d.city + ' (קוד נקודה: ' + d.iid + ')';
+  document.getElementById('pickup-text').value = text;
+  document.getElementById('pickup-result').hidden = false;
+  document.getElementById('pickup-status').textContent = 'נבחרה הנקודה: ' + d.title;
+});
+
+// העתקה ללוח
+document.getElementById('pickup-copy').addEventListener('click', function () {
+  var input = document.getElementById('pickup-text');
+  var status = document.getElementById('pickup-status');
+  function ok() { status.textContent = 'הועתק. אפשר להדביק בשורת הכתובת בטופס.'; }
+  input.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(input.value).then(ok, function () { document.execCommand('copy'); ok(); });
+  } else { document.execCommand('copy'); ok(); }
+});
+
+// פתיחת המפה גם במקלדת
+var mapBtn = document.querySelector('.ups-pickups');
+mapBtn.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.PickupsSDK.onClick(); }
+});
+
+// הקוד של UPS: שחרור העמוד אחרי סגירת המפה
+(function () {
+  var t;
+  function covers(el) {
+    var r = el.getBoundingClientRect();
+    return r.width >= window.innerWidth * 0.9 && r.height >= window.innerHeight * 0.9;
+  }
+  function isPickups(el) {
+    return /pickup/i.test((el.id || '') + ' ' + (typeof el.className === 'string' ? el.className : ''));
+  }
+  function popupOpen() {
+    var els = document.querySelectorAll('body > *');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || !covers(el)) continue;
+      if (isPickups(el) && parseFloat(cs.opacity) === 0) { el.style.pointerEvents = 'none'; continue; }
+      return true;
+    }
+    return false;
+  }
+  function unlock() {
+    if (popupOpen()) return;
+    [document.documentElement, document.body].forEach(function (el) {
+      if (el.style.overflow === 'hidden') el.style.overflow = '';
+      if (el.style.overflowY === 'hidden') el.style.overflowY = '';
+      if (el.style.position === 'fixed') {
+        var top = parseInt(el.style.top, 10) || 0;
+        el.style.position = ''; el.style.top = '';
+        if (top) window.scrollTo(0, -top);
+      }
+    });
+  }
+  function later() { clearTimeout(t); t = setTimeout(unlock, 350); }
+  document.body.addEventListener('pickups-after-choosen', later);
+  new MutationObserver(later).observe(document.body, { childList: true, attributes: true, attributeFilter: ['style', 'class'] });
+})();
+</script>
 </body>
 </html>
